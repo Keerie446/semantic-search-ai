@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Semantic Search — Tweets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Semantic Search — Tweets</h1>
+      <div class="row mt-3">
+        <div class="col-lg-8">
+          <div class="card mb-3 p-3">
+            <h3 class="card-title">Real-time Trend Analysis</h3>
+            <p class="text-muted">Overview of dataset trends and suggested analysis prompts generated from the corpus.</p>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card analysis-card mb-3">
+                  <img src="/static/{{ images[0] }}" class="card-img-top" alt="sentiment">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card analysis-card mb-3">
+                  <img src="/static/{{ images[1] }}" class="card-img-top" alt="length">
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card summary-card mb-3 p-3">
+                  <h5>Top Hashtags</h5>
+                  <ul>
+                    {% for h in top_hashtags[:12] %}
+                      <li>#{{ h }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card summary-card mb-3 p-3">
+                  <h5>Top Mentions</h5>
+                  <ul>
+                    {% for m in top_mentions[:12] %}
+                      <li>@{{ m }}</li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="card summary-card mb-3 p-3">
+                  <h5>Top Words</h5>
+                  <div class="word-cloud">
+                    {% for w in top_words[:40] %}
+                      <span class="tag">{{ w }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card mb-3 p-3">
+            <h5>Suggested Questions</h5>
+            <ol>
+              {% for s in suggestions[:20] %}
+                <li>{{ s }}</li>
+              {% endfor %}
+            </ol>
+          </div>
+          <div class="card mb-3 p-3">
+            <h5>Top Entities</h5>
+            {% if top_entities and top_entities|length > 0 %}
+              <ul>
+                {% for e in top_entities[:12] %}
+                  <li>{{ e }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="text-muted">No entity column detected in dataset.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <script>
+        // Page is static summary view for now. Future enhancement can
+        // re-enable interactive query features.
+        document.addEventListener('DOMContentLoaded', function(){
+          console.info('Analysis page loaded.');
+        });
+      </script>
+
+    </div>
+  </body>
+</html>

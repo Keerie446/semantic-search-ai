@@ -1,0 +1,17 @@
+body { background: #f7f9fc; }
+.container { margin-top: 28px; }
+.card { box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.result { padding: 12px; border-bottom: 1px solid #eee; }
+.result .meta { font-size: 0.85rem; color: #666; }
+.badge-pos { background:#2ecc71; color:white; }
+.badge-neg { background:#e74c3c; color:white; }
+.spinner { display:none; }
+.spinner.show { display:inline-block; }
+
+.analysis-card img { width: 100%; height: auto; border-radius: 4px; }
+.summary-card ul { list-style: none; padding-left: 0; margin: 0; }
+.summary-card ul li { padding: 4px 0; border-bottom: 1px dashed #eee; }
+.word-cloud { display:flex; flex-wrap:wrap; gap:8px; }
+.word-cloud .tag { background:#eef5ff; color:#084298; padding:6px 10px; border-radius:16px; font-size:0.9rem; }
+.card-title { margin-bottom: 6px; }
+.analysis-card, .summary-card { border: 1px solid #f0f2f5; }
